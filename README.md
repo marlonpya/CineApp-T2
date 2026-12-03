@@ -1,27 +1,52 @@
-# Cine App · simulacro de la T2 (proyecto base)
+# Cine App: simulacro resuelto de la T2
 
-[![Compilar](https://github.com/marlonpya/CineApp-T2/actions/workflows/compilar.yml/badge.svg?branch=t2-init)](https://github.com/marlonpya/CineApp-T2/actions/workflows/compilar.yml?query=branch%3At2-init)
+[![Compilar](https://github.com/marlonpya/CineApp-T2/actions/workflows/compilar.yml/badge.svg?branch=t2)](https://github.com/marlonpya/CineApp-T2/actions/workflows/compilar.yml?query=branch%3At2)
 
-Simulacro de la **T2** de *Desarrollo de Aplicaciones Móviles II* (CIBERTEC). Tiene **la misma estructura, pantallas y rúbrica** que el examen: practícalo y úsalo como guía.
+Solución del docente para la versión **Cine App** del examen **T2** de *Desarrollo de Aplicaciones Móviles II* (CIBERTEC). Las cuatro versiones (Recetas, Biblioteca, Gym y el simulacro Cine) tienen la misma estructura y rúbrica; solo cambia el tema. Evalúa las clases 5 a 8: MVVM, SwiftData, async/await y cuadrículas.
 
 | Rama | Contenido |
 |---|---|
-| **`t2-init`** (esta) | Proyecto base: el punto de partida, igual al que recibirás en el examen |
-| [`t2`](https://github.com/marlonpya/CineApp-T2/tree/t2) | Solución resuelta + `SUSTENTACION.md` con las preguntas orales |
-| [CineApp (T1)](https://github.com/marlonpya/CineApp) | Simulacro de la T1, en otro repositorio |
+| [`t2-init`](https://github.com/marlonpya/CineApp-T2/tree/t2-init) (por defecto) | Proyecto base: el punto de partida, igual al del examen |
+| **`t2`** (esta) | Solución resuelta |
 
-## Cómo usar este simulacro
-1. Descarga esta rama (**Code → Download ZIP**) y abre `CineApp.xcodeproj` con **Xcode 16 o posterior**.
-2. Ejecuta con **⌘R** en un simulador con **iOS 17 o superior**: verás la pantalla de inicio del proyecto base.
-3. Con el enunciado y la rúbrica de Blackboard, intenta resolver cada pregunta (P01 a P05) antes de mirar la solución.
-4. Compara con la rama [`t2`](https://github.com/marlonpya/CineApp-T2/tree/t2): cada parte de la solución indica a qué pregunta corresponde.
-5. Practica la sustentación con `SUSTENTACION.md`: en el examen cada integrante defiende una pregunta sorteada.
+> **Simulacro público.** Úsalo como guía: en el examen puedes consultarlo. Intenta cada pregunta antes de mirar la solución. La guía de sustentación está en [SUSTENTACION.md](SUSTENTACION.md).
 
-> En el examen podrás consultar este simulacro resuelto, las presentaciones y la documentación de Apple. **No se permite IA.**
+## Restricciones
+- **SwiftUI** con **Swift**, destino mínimo **iOS 17**, sin librerías externas, sin internet.
+- Código en **inglés**; textos de la interfaz y comentarios en **español**.
+- **MVVM** con `@Observable` para Cartelera; **SwiftData** para Mis funciones.
 
-## Ya está listo (no lo modifiques)
-- `Models/Movie.swift`: `struct Movie` y `enum Category`.
-- `Data/SampleMovies.swift`: las 12 películas de ejemplo.
-- `Services/MovieService.swift`: `fetchMovies(simulateError:)`, tarda 2 segundos.
+## Flujo
+```
+TabView
+├─ Cartelera ──(tarjeta)──▶ Detalle ──(Registrar función)──▶ Formulario ──(Guardar: insert + dismiss)
+│    ├─ Cargando (2 s) / Error + Reintentar
+│    └─ Picker por categoría + cuadrícula
+└─ Mis funciones: @Query, swipe para eliminar
+```
 
-Crea tus archivos en `Models`, `ViewModels` y `Views`. Código en **inglés**; textos de la interfaz en **español**.
+## Qué trae el proyecto base y qué construye el alumno
+| Archivo | Base | Lo hace el alumno |
+|---|---|---|
+| `Models/Movie.swift` | ✅ | — |
+| `Data/SampleMovies.swift` | ✅ 12 elementos | — |
+| `Services/MovieService.swift` | ✅ 2 s, error simulado | — |
+| `Models/ScreeningLog.swift` | — | P04 |
+| `ViewModels/MoviesViewModel.swift` | — | P02, P03 |
+| `Views/MovieCard.swift`, `MoviesView.swift` | — | P01, P02, P03 |
+| `Views/MovieDetailView.swift`, `ScreeningLogFormView.swift` | — | P05 (P04 al guardar) |
+| `Views/ScreeningLogsView.swift` | — | P04 |
+| `ContentView.swift` | Pantalla de inicio | P05 (TabView) |
+
+## Rúbrica resumida
+| P | Qué se evalúa |
+|---|---|
+| P01 | `ScrollView` + `LazyVGrid` adaptable (mín. 150) y `MovieCard` reutilizable |
+| P02 | `MoviesViewModel` `@Observable` con `filteredMovies` y `Picker` por categoría |
+| P03 | `load()` async: `ProgressView`, error con Reintentar, interruptor «Simular error» |
+| P04 | `@Model ScreeningLog`, `modelContainer`, `insert`, `@Query` ordenada y eliminar con swipe |
+| P05 | `TabView`, detalle por valor y formulario con validaciones, `.alert` y `dismiss` |
+
+## Validaciones del formulario
+- La nota no puede estar vacía; mínimo 10 y máximo 120 caracteres.
+- La fecha no puede ser futura (`DatePicker` con `in: ...Date.now`).
