@@ -2,7 +2,7 @@
 
 [![Compilar](https://github.com/marlonpya/CineApp-T2/actions/workflows/compilar.yml/badge.svg?branch=t2)](https://github.com/marlonpya/CineApp-T2/actions/workflows/compilar.yml?query=branch%3At2)
 
-Solución del docente para la versión **Cine App** del examen **T2** de *Desarrollo de Aplicaciones Móviles II* (CIBERTEC). Las cuatro versiones (Recetas, Biblioteca, Gym y el simulacro Cine) tienen la misma estructura y rúbrica; solo cambia el tema. Evalúa las clases 5 a 8: MVVM, SwiftData, async/await y cuadrículas.
+Simulacro resuelto de la **T2** de *Desarrollo de Aplicaciones Móviles II* (CIBERTEC). Tiene la misma estructura, pantallas y rúbrica que el examen. Evalúa las clases 5 a 8: MVVM, SwiftData, async/await y cuadrículas.
 
 | Rama | Contenido |
 |---|---|
